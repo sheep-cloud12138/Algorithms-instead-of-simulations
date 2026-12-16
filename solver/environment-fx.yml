@@ -1,0 +1,14 @@
+name: fx
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.15
+  - fenics-dolfinx=0.7.3
+  - fenics-ufl=2023.2.0
+  - petsc=3.20.6
+  - petsc4py=3.20.5
+  - mpi4py=3.1.6
+  - mpich=4.3.2
+  - numpy=1.26.4
+  - scipy=1.17.1
+  - matplotlib=3.10.9

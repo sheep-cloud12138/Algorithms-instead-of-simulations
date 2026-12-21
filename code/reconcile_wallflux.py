@@ -67,12 +67,15 @@ def metrics(theta_hat: np.ndarray, theta_true: np.ndarray, points: int = 6) -> d
 
 def main() -> None:
     paper = Path(__file__).resolve().parents[1] / "论文"
-    x_train = ev.load_pt(ev.PUB / "train" / "X.pt").astype(np.float32, copy=False)
-    x_test = ev.load_pt(ev.PUB / "test_legacy" / "X.pt").astype(np.float32, copy=False)[:200]
-    y_test = ev.load_pt(ev.PUB / "test_legacy" / "Y.pt").astype(np.float32, copy=False)[:200]
-    for array in (x_train, x_test, y_test):
+    x_test = ev.load_pt(ev.ROOT / "data_public" / "test_legacy_X.pt").astype(
+        np.float32, copy=False
+    )[:200]
+    y_test = ev.load_pt(ev.ROOT / "data_public" / "test_legacy_Y.pt").astype(
+        np.float32, copy=False
+    )[:200]
+    for array in (x_test, y_test):
         array[:, 2] = ev.theta(array[:, 2])
-    scale = ev.input_scale(x_train)
+    scale = ev.INPUT_SCALE
     result = {"return_X": metrics(x_test[:, 2], y_test[:, 2])}
     result["return_X_all_stencils"] = {}
     for points in (4, 6, 8, 10):

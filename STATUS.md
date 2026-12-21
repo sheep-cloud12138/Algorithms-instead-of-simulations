@@ -30,6 +30,7 @@
 
 - `论文/`：v15 中英文正文、图表、生成脚本、最终结果 JSON 与审计。
 - `code/`：最终分析、绘图、对账和审计脚本。
+- `checkpoints/public_flux/`：11 个公开数据与壁面通量 checkpoint，可直接评估，无需从 WSL 恢复。
 - `solver/`：Boussinesq/低马赫求解器、2D/3D 数据生成器、环境配置和 smoke test。
 - `data_public/`：600 组核心配对解、测试集、逐样本误差和公开数据副本。
 

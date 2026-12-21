@@ -1,12 +1,8 @@
-"""Evaluate recovered wall-flux U-Nets at 4/6/8/10-point stencils.
-
-The WSL service is unresponsive in this session, so this script reads the
-recovered torch archives without importing torch and executes the small U-Net
-in NumPy.
-"""
+"""Evaluate wall-flux U-Nets at 4/6/8/10-point stencils without importing torch."""
 import argparse
 import collections
 import json
+import os
 import pickle
 import zipfile
 from pathlib import Path
@@ -16,9 +12,13 @@ from numpy.lib.stride_tricks import sliding_window_view
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RECOVERED = ROOT / "tmp" / "wsl_recovered" / "home" / "wjh" / "nc_run"
-CKPT = RECOVERED / "p7"
-PUB = RECOVERED / "pub"
+CKPT = Path(os.environ.get("NC_CKPT_DIR", ROOT / "checkpoints" / "public_flux"))
+PUB = Path(os.environ.get("NC_PUB_DIR", Path.home() / "nc_run" / "pub"))
+PUBLIC_MANIFEST = ROOT / "论文" / "public_flux_stencil_10pt_manifest.json"
+INPUT_SCALE = np.asarray(
+    json.loads(PUBLIC_MANIFEST.read_text(encoding="utf-8"))["input_scale"],
+    dtype=np.float32,
+).reshape(1, 4, 1, 1)
 DTP = 1.2
 
 
@@ -243,13 +243,15 @@ def main():
     parser.add_argument("--out", default=str(ROOT / "论文" / "public_flux_stencil_10pt.json"))
     args = parser.parse_args()
 
-    x_train = load_pt(PUB / "train" / "X.pt").astype(np.float32, copy=False)
-    x_test = load_pt(PUB / "test_legacy" / "X.pt").astype(np.float32, copy=False)
-    y_test = load_pt(PUB / "test_legacy" / "Y.pt").astype(np.float32, copy=False)
-    x_train[:, 2] = theta(x_train[:, 2])
+    x_test = load_pt(ROOT / "data_public" / "test_legacy_X.pt").astype(
+        np.float32, copy=False
+    )
+    y_test = load_pt(ROOT / "data_public" / "test_legacy_Y.pt").astype(
+        np.float32, copy=False
+    )
     x_test[:, 2] = theta(x_test[:, 2])
     y_test[:, 2] = theta(y_test[:, 2])
-    scale = input_scale(x_train)
+    scale = INPUT_SCALE
     print("input scale", scale.reshape(-1).tolist(), flush=True)
 
     x_test = x_test[: args.samples]

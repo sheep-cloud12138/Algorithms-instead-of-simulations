@@ -9,6 +9,7 @@
 - 中文版：`论文/manuscript_revision_v15_zh_centered.pdf`
 - 自动审计：`论文/revision_v15_audit.md`，93 项全部通过
 - 生成与审计：`论文/build_revision_v15_en.py`、`论文/build_revision_v15_zh.py`、`code/audit_revision_v15.py`
+- 模型权重：`checkpoints/public_flux/`，11 个 checkpoint 及 SHA-256 清单
 
 ## 三句话结论
 

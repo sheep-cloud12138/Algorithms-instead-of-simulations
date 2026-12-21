@@ -14,13 +14,9 @@ import eval_flux_stencil10_np as ev
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "论文"
-PUB = ROOT / "tmp" / "wsl_recovered" / "home" / "wjh" / "nc_run" / "pub"
-CKPT = ROOT / "tmp" / "wsl_recovered" / "home" / "wjh" / "nc_run" / "p7"
+CKPT = ev.CKPT
 BINS = [(0.2, 0.6), (0.6, 1.0), (1.0, 1.3), (1.3, 1.6), (1.6, 1.9)]
-SCALE = np.array(
-    [0.052566174417734146, 0.05272869020700455, 0.15830989181995392, 0.020859437063336372],
-    dtype=np.float32,
-).reshape(1, 4, 1, 1)
+SCALE = ev.INPUT_SCALE
 
 
 def predict(name: str, x: np.ndarray) -> np.ndarray:

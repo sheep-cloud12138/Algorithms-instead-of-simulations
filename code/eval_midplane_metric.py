@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from eval_flux_stencil10_np import (CKPT, PUB, ROOT, DTP, input_scale, load_pt,
+from eval_flux_stencil10_np import (CKPT, ROOT, DTP, INPUT_SCALE, load_pt,
                                     theta, unet)
 
 PR = 0.71
@@ -59,12 +59,15 @@ def main():
     rows = list(csv.DictReader(open(ROOT / "data_public" / "test_legacy_per_sample.csv")))
     ra = np.array([float(r["Ra"]) for r in rows[:n]])
 
-    x_tr = load_pt(PUB / "train" / "X.pt").astype(np.float32, copy=False)
-    x_te = load_pt(PUB / "test_legacy" / "X.pt").astype(np.float32, copy=False)[:n]
-    y_te = load_pt(PUB / "test_legacy" / "Y.pt").astype(np.float32, copy=False)[:n]
-    for a in (x_tr, x_te, y_te):
+    x_te = load_pt(ROOT / "data_public" / "test_legacy_X.pt").astype(
+        np.float32, copy=False
+    )[:n]
+    y_te = load_pt(ROOT / "data_public" / "test_legacy_Y.pt").astype(
+        np.float32, copy=False
+    )[:n]
+    for a in (x_te, y_te):
         a[:, 2] = theta(a[:, 2])
-    scale = input_scale(x_tr)
+    scale = INPUT_SCALE
 
     ck = {"base": load_pt(CKPT / "pub_nets.pt")["pub_prior"],
           "flux_s0": load_pt(CKPT / "pub_flux_lam1.0.pt"),

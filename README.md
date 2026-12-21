@@ -1,22 +1,22 @@
-# 代理模型代替仿真：Boussinesq → 可压缩自然对流的物理先验代理
+# 算法代替仿真：非 Boussinesq 自然对流的单温差数据复用与场热误差分离
 
-用一个**可辨识的破缺参数** `ε = ΔT/T₀` 把「低保真（Boussinesq）解」和「高保真（可压缩）解」之间的差
-写成闭式，并把它做成网络的输出结构 `D = ε·P(X)`，从而在少量数据下把小时级仿真压到毫秒级。
+用相对温差 `ε = ΔT/T₀` 描述 Boussinesq 解 `X` 与低马赫可压缩解 `Y` 的差，并研究单温差配对数据能否严格在已测边界族内复用。
+
+## 当前版本
+
+- 最终论文：`论文/manuscript_revision_v15_en.docx`
+- 排版终稿：`论文/manuscript_revision_v15_en_centered.pdf`
+- 中文版：`论文/manuscript_revision_v15_zh_centered.pdf`
+- 自动审计：`论文/revision_v15_audit.md`，93 项全部通过
+- 生成与审计：`论文/build_revision_v15_en.py`、`论文/build_revision_v15_zh.py`、`code/audit_revision_v15.py`
 
 ## 三句话结论
 
-1. **律**：`R = ‖Y−X‖/‖Y‖ ≈ A ε`，名义幂律指数接近 1；但 600 点核心只有 134 个壁面族，
-   按族重采样后区间变宽，曲率幅度未分辨。窗口收窄到 ε ≥ 0.8 时有效指数升到 1.23–1.32，
-   与 `ε²` 项一致（`R = Aε(1+κε)`）。
-2. **先验**：把 `ε` 从网络输入里拿掉、只让它出现在输出端（4 行代码），外推误差相对「朴素网络」下降 1.61×，
-   并且网络自己学出正的曲率 β = 0.22–0.42。样本少时它在分布内也赢（n ≤ 200，n=50 时好 1.4×，
-   交叉点约 n ≈ 300），价值是**样本少时更省 + 单温差数据集可复用**。
-3. **一致性检查**：公开数据集（另一课题组、另一套生成器，ε ≡ 1.2）的 5 个划分、9600 个样本、
-   38400 个 relL2 值逐位复现（最大偏差 1.2e-7）；同一 BC 族内可复用，跨 BC 族的迁移失败。
-   这会限定为已测族的一致性检查，不外推为通用跨族规律。
+1. **物理缩放**：在 Boussinesq 解附近得到 `D = εP(X) + O(ε²)`。627 组配对解中，速度和压力指数接近 1；600 点核心包含 134 个壁面族，族级重采样给出了更保守的区间。
+2. **数据复用**：在已测随机壁族内，输出端温差缩放把 218 样本外推集的通道平均相对 L2 误差从 `0.129` 降到 `0.085`；相对于直接返回 `X`，从 `0.266` 降到 `0.085`。主要可复用项是温差缩放，不是网络结构。
+3. **传热评价**：场误差小不代表壁面 `Nu` 准。壁面通量损失的效果依赖温差区间和差分模板，跨边界条件族迁移失败；论文将这些限制作为主要结论边界报告。
 
-加速比（同一台机器实测）：单对 33.9 s → 11.7 s（**2.9×**，端到端）；20 流 × 5 个 ε 为 **13×**；
-单流扫 100 个 ε 为 **2.3×10²**。单次推理 6.3 ms（GPU）/ 14.0 ms（CPU 单线程）。
+实测成本：单对求解 `33.9 s → 11.7 s`（约 **2.9×**）；100 个温差扫描约 **230×**，不含造数据与训练。
 
 ## 目录
 
@@ -47,7 +47,18 @@
 ~/nc_run/p7/*.json                  # 所有结果（论文里每个数字都能追到某个 JSON）
 ```
 
-主要入口（都在 `code/`，用 `agent` 环境的 python 跑）：
+论文生成依赖见 `requirements-paper.txt`。从仓库根目录重建 v15：
+
+```bash
+pip install -r requirements-paper.txt
+python 论文/build_revision_v15_en.py
+python code/audit_revision_v15.py
+python 论文/build_revision_v15_zh.py
+```
+
+英文稿依赖 `build_revision_v3.py` 与 `build_revision_v4_en.py`，并调用系统中的 `pdflatex` 生成公式图片。
+
+主要实验入口都在 `code/`，用 `agent` 环境的 Python 跑：
 
 ```bash
 python exp_eps_law.py        # 627 组上的律 + 二次项 + ε→0 截距
@@ -61,6 +72,9 @@ python exp_public_transfer.py, exp_public_legacy_transfer.py   # 跨数据集迁
 python exp_uhat_law.py       # θ 通道的 û 律（六个数据集）
 python audit_v2.py           # 稳健性审计（指数窗口、κ、压力约定、û、σ 距离）
 python audit_rigor_v2.py     # 目标网格不确定度、实际U-Net模板复评、种子CI和3D ROM审计
+python exp_seed_bin_nu.py    # v15 温度区间分箱的 Nu 误差与模板矩阵
+python make_fig_error_by_epsilon.py
+python audit_revision_v15.py # v15 正文、表格和主张一致性审计
 python make_tables.py        # 从 JSON 生成论文里所有表格
 python make_figs.py; python make_figs2.py    # 所有图
 ```

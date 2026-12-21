@@ -18,7 +18,7 @@ j = json.load(open(SRC))
 rows = j["rows"]
 series = [
     ("return $X$", "floor", "#7f8c8d", "o"),
-    ("field-only prior", "prior", "#c0392b", "s"),
+    ("field-loss prior", "prior", "#c0392b", "s"),
     ("prior + wall-flux loss", "prior+flux", "#1f77b4", "^"),
 ]
 

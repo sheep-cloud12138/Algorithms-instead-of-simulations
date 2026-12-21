@@ -44,3 +44,9 @@ review_tmp/
 blind_review_packet/
 /ijhmt_blind_review_*/
 tmp/
+
+# ---- 本地排版和审阅渲染缓存 ----
+/_qa_*/
+/论文/_qa_*/
+/论文/_markdown_*/
+/output/

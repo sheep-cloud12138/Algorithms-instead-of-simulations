@@ -1,0 +1,1086 @@
+{
+  "document": "D:\\Desktop\\\u7b97\u6cd5\u4ee3\u66ff\u4eff\u771f\\\u8bba\u6587\\manuscript_revision_v15_en.docx",
+  "checks": [
+    {
+      "item": "Abstract word count <= 250",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Abstract key results",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Family-level title",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Double-blind title note",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Abstract dataset referent",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Table 1 rows",
+      "expected": [
+        [
+          "u_x",
+          "0.147",
+          "1.023 \u00b1 0.018",
+          "0.84",
+          "1.082",
+          "1.030\u20131.136"
+        ],
+        [
+          "u_y",
+          "0.193",
+          "0.995 \u00b1 0.019",
+          "0.82",
+          "1.001",
+          "0.939\u20131.058"
+        ],
+        [
+          "p, fixed gauge",
+          "0.148",
+          "1.009 \u00b1 0.015",
+          "0.87",
+          "1.121",
+          "1.075\u20131.166"
+        ]
+      ],
+      "actual": [
+        [
+          "u_x",
+          "0.147",
+          "1.023 \u00b1 0.018",
+          "0.84",
+          "1.082",
+          "1.030\u20131.136"
+        ],
+        [
+          "u_y",
+          "0.193",
+          "0.995 \u00b1 0.019",
+          "0.82",
+          "1.001",
+          "0.939\u20131.058"
+        ],
+        [
+          "p, fixed gauge",
+          "0.148",
+          "1.009 \u00b1 0.015",
+          "0.87",
+          "1.121",
+          "1.075\u20131.166"
+        ]
+      ],
+      "source": "law_quad + cluster_boot",
+      "status": "PASS"
+    },
+    {
+      "item": "Table 1 bootstrap note",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Table 2 rows",
+      "expected": [
+        [
+          "Return X",
+          "0.302",
+          "0.373",
+          "0.056",
+          "0.332",
+          "0.266"
+        ],
+        [
+          "Plain residual",
+          "0.142",
+          "0.172",
+          "0.023",
+          "0.181",
+          "0.129"
+        ],
+        [
+          "External \u03b5/\u03b5\u2080 scaling \u2261 target D/\u03b5",
+          "0.091",
+          "0.108",
+          "0.012",
+          "0.129",
+          "0.085"
+        ]
+      ],
+      "actual": [
+        [
+          "Return X",
+          "0.302",
+          "0.373",
+          "0.056",
+          "0.332",
+          "0.266"
+        ],
+        [
+          "Plain residual",
+          "0.142",
+          "0.172",
+          "0.023",
+          "0.181",
+          "0.129"
+        ],
+        [
+          "External \u03b5/\u03b5\u2080 scaling \u2261 target D/\u03b5",
+          "0.091",
+          "0.108",
+          "0.012",
+          "0.129",
+          "0.085"
+        ]
+      ],
+      "source": "seed_sweep + transfer_corrected",
+      "status": "PASS"
+    },
+    {
+      "item": "Table 3 rows",
+      "expected": [
+        [
+          "Local data, extrap.",
+          "\u03b5-aware factorized",
+          "0.094",
+          "0.106",
+          "0.014",
+          "0.113"
+        ],
+        [
+          "Local data, extrap.",
+          "Transferable prior",
+          "0.121",
+          "0.128",
+          "0.016",
+          "0.168"
+        ],
+        [
+          "Classical \u2192 random, extrap.",
+          "Plain",
+          "0.325",
+          "0.401",
+          "0.054",
+          "0.317"
+        ],
+        [
+          "Classical \u2192 random, extrap.",
+          "Transferable prior",
+          "0.408",
+          "0.490",
+          "0.072",
+          "0.322"
+        ],
+        [
+          "Classical \u2192 random, interp.",
+          "Plain",
+          "0.294",
+          "0.396",
+          "0.056",
+          "0.325"
+        ],
+        [
+          "Classical \u2192 random, interp.",
+          "Transferable prior",
+          "0.307",
+          "0.364",
+          "0.053",
+          "0.249"
+        ]
+      ],
+      "actual": [
+        [
+          "Local data, extrap.",
+          "\u03b5-aware factorized",
+          "0.094",
+          "0.106",
+          "0.014",
+          "0.113"
+        ],
+        [
+          "Local data, extrap.",
+          "Transferable prior",
+          "0.121",
+          "0.128",
+          "0.016",
+          "0.168"
+        ],
+        [
+          "Classical \u2192 random, extrap.",
+          "Plain",
+          "0.325",
+          "0.401",
+          "0.054",
+          "0.317"
+        ],
+        [
+          "Classical \u2192 random, extrap.",
+          "Transferable prior",
+          "0.408",
+          "0.490",
+          "0.072",
+          "0.322"
+        ],
+        [
+          "Classical \u2192 random, interp.",
+          "Plain",
+          "0.294",
+          "0.396",
+          "0.056",
+          "0.325"
+        ],
+        [
+          "Classical \u2192 random, interp.",
+          "Transferable prior",
+          "0.307",
+          "0.364",
+          "0.053",
+          "0.249"
+        ]
+      ],
+      "source": "manuscript_ijhmt ablation + transfer table",
+      "status": "PASS"
+    },
+    {
+      "item": "Table 4 values",
+      "expected": [
+        [
+          "Return X",
+          "8.4%",
+          "0.65%"
+        ],
+        [
+          "Field-loss prior",
+          "0.09%",
+          "2.14%"
+        ],
+        [
+          "Wall-flux prior",
+          "0.10%",
+          "0.11%"
+        ]
+      ],
+      "actual": [
+        [
+          "Return X",
+          "8.4%",
+          "0.65%"
+        ],
+        [
+          "Field-loss prior",
+          "0.09%",
+          "2.14%"
+        ],
+        [
+          "Wall-flux prior",
+          "0.10%",
+          "0.11%"
+        ]
+      ],
+      "source": "seed_sweep + rigor_audit + reconciliation",
+      "status": "PASS"
+    },
+    {
+      "item": "Table 5 rows",
+      "expected": [
+        [
+          "Return X",
+          "4.32",
+          "4.12",
+          "4.10",
+          "4.17"
+        ],
+        [
+          "External \u03b5/\u03b5\u2080 scaling",
+          "2.94 (2.62\u20133.29)",
+          "3.40 (2.49\u20134.05)",
+          "4.79 (3.53\u20135.82)",
+          "8.32 (6.35\u201310.74)"
+        ],
+        [
+          "Field-loss prior",
+          "3.13 (2.85\u20133.56)",
+          "3.55 (2.72\u20134.12)",
+          "4.73 (3.61\u20135.37)",
+          "7.78 (6.41\u20138.95)"
+        ],
+        [
+          "Wall-flux prior",
+          "2.25 (2.17\u20132.38)",
+          "1.93 (1.72\u20132.15)",
+          "2.94 (2.57\u20133.25)",
+          "5.32 (4.88\u20136.06)"
+        ]
+      ],
+      "actual": [
+        [
+          "Return X",
+          "4.32",
+          "4.12",
+          "4.10",
+          "4.17"
+        ],
+        [
+          "External \u03b5/\u03b5\u2080 scaling",
+          "2.94 (2.62\u20133.29)",
+          "3.40 (2.49\u20134.05)",
+          "4.79 (3.53\u20135.82)",
+          "8.32 (6.35\u201310.74)"
+        ],
+        [
+          "Field-loss prior",
+          "3.13 (2.85\u20133.56)",
+          "3.55 (2.72\u20134.12)",
+          "4.73 (3.61\u20135.37)",
+          "7.78 (6.41\u20138.95)"
+        ],
+        [
+          "Wall-flux prior",
+          "2.25 (2.17\u20132.38)",
+          "1.93 (1.72\u20132.15)",
+          "2.94 (2.57\u20133.25)",
+          "5.32 (4.88\u20136.06)"
+        ]
+      ],
+      "source": "seed_bin_nu.json",
+      "status": "PASS"
+    },
+    {
+      "item": "Table 6 rows",
+      "expected": [
+        [
+          "Return X",
+          "0.78",
+          "0.65",
+          "0.65",
+          "0.74"
+        ],
+        [
+          "Field-loss prior",
+          "1.45",
+          "2.14",
+          "2.88",
+          "3.93"
+        ],
+        [
+          "4-point wall loss",
+          "0.13",
+          "1.26",
+          "2.37",
+          "3.00"
+        ],
+        [
+          "6-point wall loss",
+          "0.44",
+          "0.11",
+          "0.58",
+          "1.60"
+        ],
+        [
+          "8-point wall loss",
+          "0.84",
+          "0.70",
+          "0.12",
+          "1.57"
+        ],
+        [
+          "10-point wall loss",
+          "0.67",
+          "0.77",
+          "0.62",
+          "0.11"
+        ],
+        [
+          "Mean of four targets",
+          "0.95",
+          "0.69",
+          "0.27",
+          "1.77"
+        ]
+      ],
+      "actual": [
+        [
+          "Return X",
+          "0.78",
+          "0.65",
+          "0.65",
+          "0.74"
+        ],
+        [
+          "Field-loss prior",
+          "1.45",
+          "2.14",
+          "2.88",
+          "3.93"
+        ],
+        [
+          "4-point wall loss",
+          "0.13",
+          "1.26",
+          "2.37",
+          "3.00"
+        ],
+        [
+          "6-point wall loss",
+          "0.44",
+          "0.11",
+          "0.58",
+          "1.60"
+        ],
+        [
+          "8-point wall loss",
+          "0.84",
+          "0.70",
+          "0.12",
+          "1.57"
+        ],
+        [
+          "10-point wall loss",
+          "0.67",
+          "0.77",
+          "0.62",
+          "0.11"
+        ],
+        [
+          "Mean of four targets",
+          "0.95",
+          "0.69",
+          "0.27",
+          "1.77"
+        ]
+      ],
+      "source": "stencil_matrix_summary + reconciliation",
+      "status": "PASS"
+    },
+    {
+      "item": "Table 7 rows",
+      "expected": [
+        [
+          "10\u2074",
+          "1.09",
+          "1.05",
+          "1.14"
+        ],
+        [
+          "3\u00d710\u2074",
+          "1.03",
+          "1.04",
+          "1.09"
+        ],
+        [
+          "10\u2075",
+          "1.01",
+          "1.01",
+          "1.09"
+        ]
+      ],
+      "actual": [
+        [
+          "10\u2074",
+          "1.09",
+          "1.05",
+          "1.14"
+        ],
+        [
+          "3\u00d710\u2074",
+          "1.03",
+          "1.04",
+          "1.09"
+        ],
+        [
+          "10\u2075",
+          "1.01",
+          "1.01",
+          "1.09"
+        ]
+      ],
+      "source": "law3d files",
+      "status": "PASS"
+    },
+    {
+      "item": "Fixed-flow and transfer experiments separated",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Fig. 1 cited in text",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Fig. 2 cited in text",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Fig. 3 cited in text",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Figure count excluding equations",
+      "expected": 3,
+      "actual": 3,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Local-data source explained",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Global-normalized Nu defined",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "H1 limitation stated once",
+      "expected": 1,
+      "actual": 1,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "No stale 4.25%",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "No stale 0.48%",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "No stale 0.01%",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "No Nusselt keyword",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Manuscript contains: The high-fidelity member Y solves",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Manuscript contains: The low-fidelity member X solves",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Manuscript contains: Fr\u00b2 = \u0394T/T0 = \u03b5",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Manuscript contains: wall family is defined by four Fourier dials",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Manuscript contains: q = \u2212\u2202\u03b8/\u2202n",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Manuscript contains: \u03bb = 1",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Manuscript contains: \u03b5-aware factorized model",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Manuscript contains: transferable prior",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Manuscript contains: Le Qu\u00e9r\u00e9",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "All references cited",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Reference count",
+      "expected": 18,
+      "actual": 18,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Related-work citations present",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Mean-of-four-target explanation",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "3D ROM u_x values",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "3D ROM u_y values",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "3D ROM theta and pressure values",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Reuse penalty quantified",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Second-order shape explanation",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Source split stated",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Reuse cost attributed to removed input",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Coverage wording in abstract",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Contrast-bin normalized field results",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Three-seed Nu results",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Three-seed ranges reported",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Field-loss stencil results separated",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Wall-flux stencil results separated",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Wall-flux caveat",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Wall-flux stencil boundary",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Conclusion includes Return X Nu baseline",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Curvature moved to field section",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Low-contrast seed ranges",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Engineering wording removed",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Grid threshold qualified",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Near-wall explanation qualified",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Surrogate Nu range limitation",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Field-use motivation",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Quantified reuse cost",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Unsupported replacement promise removed",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "4.4 defensive sentence removed",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Conclusion requirement wording removed",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Conclusion reports Nu with stencil",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Eight-point uncertainty stated",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Six-point improvement stated",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Old seed-0 Nu claim removed",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Old field-only term removed",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Le Qu\u00e9r\u00e9 numerical check",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "100-contrast speedup",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Speedup timing protocol",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Speedup cost caveat",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Constant-property limitation",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Family-boundary wording downgraded",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "ROM method defined",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Terminology unified",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "3D sample counts explained",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "3D fitting method explained",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Wall-flux training details",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Random-versus-classical wall-flux explanation",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Random-wall stencil table",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Table 4 cited",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Table 7 cited",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "No 22-sample remnant",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "P2 moved to future work",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "3D ROM dispersion reported",
+      "expected": true,
+      "actual": true,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Ra transfer not overclaimed",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Leading-order wording corrected",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Old prior term removed",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Old field-loss term removed",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    },
+    {
+      "item": "Old blind-prior term removed",
+      "expected": false,
+      "actual": false,
+      "source": "DOCX",
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "pass": 93,
+    "fail": 0
+  }
+}

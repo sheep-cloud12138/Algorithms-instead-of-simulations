@@ -1,0 +1,5 @@
+python-docx==1.2.0
+PyMuPDF==1.28.2
+Pillow==12.1.0
+matplotlib==3.10.8
+numpy==2.4.2

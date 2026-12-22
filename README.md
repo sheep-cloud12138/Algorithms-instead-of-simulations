@@ -38,10 +38,14 @@
 求解器、数据生成脚本、依赖环境和最小 smoke test 已收进 [`solver/`](solver/README.md)；
 大型算例场、日志和缓存不进 Git：
 
+27 个低温差锚点已经打包进 `data_public/eps0_anchors.npz`（64×64 对齐场）和
+`data_public/eps0_anchors_raw.npz`（主表 627 点拟合使用的原始自由度数组），
+不需要再复制 `~/nc_run/eps0/dataset/`。
+
 ```
 ~/nc_run/p2/pairs600_fixedp.npz     # 600 组主数据（4 通道，压力已按公开配方修正）
 ~/nc_run/paired/dataset/            # 20 配置 × 5 个 ε 的配对集（精确 ε-blind 对照）
-~/nc_run/eps0/dataset/              # 27 组 ε→0 核验点
+data_public/eps0_anchors*.npz       # 27 组 ε→0 核验点（已入库）
 ~/nc_run/water/dataset/             # Pr = 4.38 的 104 组（与空气逐位配对）
 ~/nc_run/cavity2/dataset/           # 2:1 几何 104 组
 ~/nc_run/pub/                       # 公开数据集 train / test_in_distribution / test_ood

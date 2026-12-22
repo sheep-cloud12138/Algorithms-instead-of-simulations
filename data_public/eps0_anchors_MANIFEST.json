@@ -1,0 +1,95 @@
+{
+  "file": "eps0_anchors.npz",
+  "sha256": "b9b95e105fbc5e56d10ba95ef40c71ae05f329067ba0f6a7d9e25bb20f4e30e3",
+  "bytes": 3256116,
+  "shape": {
+    "X": [
+      27,
+      4,
+      64,
+      64
+    ],
+    "Y": [
+      27,
+      4,
+      64,
+      64
+    ]
+  },
+  "dtype": "float32",
+  "channels": [
+    "ux",
+    "uy",
+    "theta",
+    "p"
+  ],
+  "grid": {
+    "epsilon": [
+      0.02,
+      0.05,
+      0.1
+    ],
+    "Ra": [
+      1000,
+      10000,
+      100000
+    ],
+    "seeds_per_cell": 3,
+    "sample_count": 27
+  },
+  "packaging": {
+    "ux_uy": "129x129 P2 lattice, subsampled 2:1, cropped to 64x64",
+    "temperature": "65x65 P1 lattice, cropped to 64x64",
+    "theta": "(T - (1 - eps/2)) / eps",
+    "pressure": "grid scatter, hydrostatic deramp; Boussinesq sign aligned to compressible",
+    "array_keys": [
+      "X",
+      "Y",
+      "meta",
+      "eps",
+      "Ra",
+      "seed",
+      "Ma"
+    ]
+  },
+  "raw_file": "eps0_anchors_raw.npz",
+  "raw_sha256": "c9b2b84010f5c73d72c8fcfbcae8f8e97e9ffc44bc21d07c268e57d1f53a50fc",
+  "raw_bytes": 16731248,
+  "raw_shape": {
+    "ux_bouss": [
+      27,
+      16641
+    ],
+    "ux_comp": [
+      27,
+      16641
+    ],
+    "uy_bouss": [
+      27,
+      16641
+    ],
+    "uy_comp": [
+      27,
+      16641
+    ],
+    "T_bouss": [
+      27,
+      4225
+    ],
+    "T_comp": [
+      27,
+      4225
+    ],
+    "p_bouss_pert_raw": [
+      27,
+      4225
+    ],
+    "p_comp_pert_raw": [
+      27,
+      4225
+    ]
+  },
+  "raw_usage": "Reproduces the 627-point central fit exactly: u_x/u_y/theta use raw finite-element norms; pressure uses the fixed 64x64 deramped fields.",
+  "source": "/home/wjh/nc_run/eps0/dataset",
+  "build_command": "python code/build_eps0_anchor_archive.py"
+}

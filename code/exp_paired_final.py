@@ -1,38 +1,40 @@
-"""配对集（同问题、5 个 ε）的最终分析 —— 用修正后的 p 通道。
-(1) 零成本基线、(2) ε-blind 不可约下界、(3) 修正场形状的 ε 不变性、
-(4) 配对集上独立标定的 ε-律，与 600 组随机壁面的结果对照。"""
-import numpy as np, os, glob, re, json
-DS = os.path.expanduser('~/nc_run/paired/dataset'); EPS = [0.4,0.8,1.2,1.6,1.9]
-CH = ['ux','uy','theta','p']; LB = ['u_x','u_y','theta','p']
-def toimg(v, c):
-    ux = np.unique(np.round(c[:,0],12)); uy = np.unique(np.round(c[:,1],12))
-    img = np.full((len(uy), len(ux)), np.nan)
-    img[np.searchsorted(uy,np.round(c[:,1],12)), np.searchsorted(ux,np.round(c[:,0],12))] = v
-    if len(ux) == 129: img = img[::2,::2]
-    return img[:64,:64]
-def deramp(f):
-    n = f.shape[0]; A = np.column_stack([np.ones(n*n), np.repeat(np.linspace(0,1,n),n)])
-    cc,*_ = np.linalg.lstsq(A, f.ravel(), rcond=None); return (f.ravel()-A@cc).reshape(n,n)
-def fields(d, e):
-    o=[]
-    for c in ['ux','uy','T']:
-        b = toimg(np.load(os.path.join(d,c+'_bouss.npy')).astype(np.float64), np.load(os.path.join(d,'coords_%s_bouss.npy'%c)))
-        p = toimg(np.load(os.path.join(d,c+'_comp.npy')).astype(np.float64),  np.load(os.path.join(d,'coords_%s_comp.npy'%c)))
-        o.append((b,p))
-    pb = toimg(np.load(d+'/p_bouss_pert_raw.npy'), np.load(d+'/coords_p_bouss.npy'))
-    pc = toimg(np.load(d+'/p_comp_pert_raw.npy'),  np.load(d+'/coords_p_comp.npy'))
-    o.append((-deramp(pb), deramp(pc)))
-    th = lambda T: (T-(1-e/2))/e
-    return [o[0], o[1], [th(o[2][0]), th(o[2][1])], o[3]]
-tags={}
-for d in glob.glob(DS+'/c*_Ra*'):
-    t=os.path.basename(d); m=re.match(r'(c\d+_Ra\S+?_\d{4})_e([\d.]+)$',t)
-    if m and os.path.exists(os.path.join(d,'sample_000000','meta.json')):
-        tags.setdefault(m.group(1),{})[float(m.group(2))]=os.path.join(d,'sample_000000')
-cfgs=sorted(k for k,v in tags.items() if len(v)==len(EPS))
-C={c:{} for c in cfgs}
-for cfg in cfgs:
-    for e in EPS: C[cfg][e]=fields(tags[cfg][e], e)
+"""Reproduce the fixed-flow five-contrast analysis from pairs_paired_fixedp.npz."""
+
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+from scipy import stats
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PAPER = ROOT / "论文"
+ARCHIVE = ROOT / "data_public" / "pairs_paired_fixedp.npz"
+EPS = [0.4, 0.8, 1.2, 1.6, 1.9]
+CH = ["ux", "uy", "theta", "p"]
+LB = ["u_x", "u_y", "theta", "p"]
+
+archive = np.load(ARCHIVE, allow_pickle=True)
+X = archive["X"].astype(np.float64)
+Y = archive["Y"].astype(np.float64)
+meta = json.loads(str(archive["meta"]))
+tags = {}
+for index, row in enumerate(meta):
+    match = re.match(r"(.+)_e([\d.]+)$", row["tag"])
+    if not match:
+        raise ValueError(f"Unrecognised paired-sample tag: {row['tag']}")
+    config, epsilon = match.group(1), float(match.group(2))
+    tags.setdefault(config, {})[epsilon] = index
+cfgs = sorted(config for config, values in tags.items() if len(values) == len(EPS))
+C = {
+    config: {
+        epsilon: [(X[tags[config][epsilon], channel], Y[tags[config][epsilon], channel])
+                  for channel in range(4)]
+        for epsilon in EPS
+    }
+    for config in cfgs
+}
 rl=lambda a,b: float(np.linalg.norm(a-b)/np.linalg.norm(b))
 cs=lambda a,b: float(a.ravel()@b.ravel()/(np.linalg.norm(a)*np.linalg.norm(b)+1e-30))
 out={}
@@ -85,12 +87,12 @@ for k,name in enumerate(CH):
     for c in cfgs:
         r=np.array([rl(C[c][e][k][1],C[c][e][k][0]) for e in EPS]); Rs.append(r)
         p,i0,rv,pv,se=np.polyfit(np.log(EPS),np.log(r),1)[0],0,0,0,0
-        from scipy import stats
         sl,ic,rv,pv,se = stats.linregress(np.log(EPS), np.log(r))
         ps.append(sl); As.append(np.exp(ic)); R2s.append(rv**2)
     Rs=np.array(Rs)
     print('  %-6s p=%.3f   A=%.4f   R²中位 %.3f   R 中位 %s'%(name,np.median(ps),np.median(As),np.median(R2s),' '.join('%.4f'%x for x in np.median(Rs,0))))
     tab_p[name]=dict(p=float(np.median(ps)), A=float(np.median(As)), R2=float(np.median(R2s)), R=[float(x) for x in np.median(Rs,0)])
 out['paired_power']=tab_p
-json.dump(out, open(os.path.expanduser('~/nc_run/p7/paired_final.json'),'w'), indent=1)
-print('\nsaved ~/nc_run/p7/paired_final.json')
+output = PAPER / "paired_final_reproduction.json"
+output.write_text(json.dumps(out, indent=2), encoding="utf-8")
+print(f"\nsaved {output}")

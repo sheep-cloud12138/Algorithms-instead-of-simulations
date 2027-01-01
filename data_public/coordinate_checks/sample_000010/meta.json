@@ -1,0 +1,254 @@
+{
+  "id": 10,
+  "attempt": 0,
+  "seed": 20365328,
+  "Ra": 8001.309634077464,
+  "Ma": 0.0007968300229361341,
+  "res": 64,
+  "length": 1.0,
+  "dt": 0.05,
+  "time": 30.0,
+  "T_init": 1.0,
+  "dT": 1.4094419268834135,
+  "fr_mode": "derived",
+  "fr_used": 1.1871991942734015,
+  "alpha": 1.5,
+  "march": {
+    "comp": {
+      "member": "comp",
+      "stopping": "steady",
+      "newton_mode": "scale_aware",
+      "atol": 1.249795403168769e-08,
+      "rtol": 0.0,
+      "Ra": 8001.309634077464,
+      "Ma": 0.0007968300229361341,
+      "res_initial": 8.036295765478119,
+      "loop_status": "steady",
+      "status": "steady",
+      "steps": 22,
+      "t_final": 295.5783760070801,
+      "dt_start": 0.05,
+      "dt_final": 73.89459400177003,
+      "dt_max_used": 73.89459400177003,
+      "retries": 0,
+      "zero_it_steps": 1,
+      "atol_tightenings": 1,
+      "atol_final": 1.249795403168769e-09,
+      "atol_floor_guard": 1.574742207992649e-10,
+      "relaxation_final": 1.0,
+      "guard_fired": 1,
+      "guard_reason": null,
+      "rel_change_final": 7.276906147023815e-07,
+      "rel_change_p_final": 2.1023857213064905e-07,
+      "achieved_rel_change": 7.276906147023815e-07,
+      "met_steady_tol": true,
+      "steady_tol": 1e-06,
+      "rel_tail": [
+        0.020907828730650124,
+        0.0077385455673464705,
+        0.002446563967914309,
+        0.0005602779457535277,
+        8.933188199478228e-05,
+        9.763155437820038e-06,
+        0.0,
+        7.276906147023815e-07
+      ],
+      "its_tail": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "dt_tail": [
+        6.487316894531251,
+        9.730975341796876,
+        14.596463012695313,
+        21.89469451904297,
+        32.84204177856446,
+        49.26306266784668,
+        73.89459400177003,
+        73.89459400177003
+      ],
+      "newton_its_total": 54,
+      "res_final": 1.613399315049442e-10,
+      "res_ratio": 2.0076405375474046e-11,
+      "u_absmax": 0.2679050704167914,
+      "field1_range": [
+        0.29527903655829324,
+        1.7047209634417069
+      ],
+      "rho_range": [
+        0.4523142907854468,
+        2.611921594055635
+      ],
+      "wall_s": 40.639225482940674,
+      "ok": true
+    },
+    "bouss": {
+      "member": "bouss",
+      "stopping": "steady",
+      "newton_mode": "scale_aware",
+      "atol": 1.0615766665126688e-12,
+      "rtol": 0.0,
+      "Ra": 8001.309634077464,
+      "Ma": null,
+      "res_initial": 8.03574496940698,
+      "loop_status": "steady",
+      "status": "steady",
+      "steps": 14,
+      "t_final": 2.308486547086164,
+      "dt_start": 0.013267536379187587,
+      "dt_final": 0.7650730035689921,
+      "dt_max_used": 0.7650730035689921,
+      "retries": 0,
+      "zero_it_steps": 0,
+      "atol_tightenings": 0,
+      "atol_final": 1.0615766665126688e-12,
+      "atol_floor_guard": 4.416899171812949e-14,
+      "relaxation_final": 1.0,
+      "guard_fired": 0,
+      "guard_reason": null,
+      "rel_change_final": 6.860599142119077e-08,
+      "rel_change_p_final": 4.3726372374086625e-08,
+      "achieved_rel_change": 6.860599142119077e-08,
+      "met_steady_tol": true,
+      "steady_tol": 1e-06,
+      "rel_tail": [
+        0.04697601455450205,
+        0.02674826037211584,
+        0.007228304329178832,
+        0.0011245822708355376,
+        0.00013363045738698103,
+        1.4549531936448078e-05,
+        1.23513428712405e-06,
+        6.860599142119077e-08
+      ],
+      "its_tail": [
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "dt_tail": [
+        0.04477793527975811,
+        0.06716690291963717,
+        0.10075035437945576,
+        0.15112553156918362,
+        0.22668829735377544,
+        0.3400324460306632,
+        0.5100486690459948,
+        0.7650730035689921
+      ],
+      "newton_its_total": 36,
+      "res_final": 5.290482881693096e-12,
+      "res_ratio": 6.583686891302028e-13,
+      "u_absmax": 0.2284722008153544,
+      "field1_range": [
+        0.29527903655829324,
+        1.7047209634417069
+      ],
+      "wall_s": 20.86505889892578,
+      "ok": true
+    }
+  },
+  "newton_mode": "scale_aware",
+  "newton_seed": "w0",
+  "stopping": "steady",
+  "steady_tol": 1e-06,
+  "ra_cap": "v5",
+  "ra_cap_used": 1000000.0,
+  "save_p_raw": 1,
+  "wall_rule": "antithetic",
+  "wall_lam": 1.0,
+  "wall_amp_frac": 1.0,
+  "buoyancy": "shifted",
+  "bouss_scaling": "freefall",
+  "skip_comp": 0,
+  "generator": "genData_stochastic_fourierBC.py",
+  "numT_left": 1,
+  "numT_right": 1,
+  "numT_top": 0,
+  "numT_bot": 0,
+  "numT_left_min": 1,
+  "numT_left_max": 4,
+  "numT_right_min": 1,
+  "numT_right_max": 4,
+  "numT_top_min": 0,
+  "numT_top_max": 2,
+  "numT_bot_min": 0,
+  "numT_bot_max": 2,
+  "bc_comp": {
+    "legacy": true,
+    "Tmin": 0.29527903655829324,
+    "Tmax": 1.7047209634417069,
+    "Th": 1.7047209634417069,
+    "Tc": 0.29527903655829324,
+    "alpha": 1.5,
+    "numT_left": 1,
+    "numT_right": 1,
+    "numT_top": 0,
+    "numT_bot": 0,
+    "walls": {
+      "left": {
+        "type": "constant",
+        "value": 1.7047209634417069
+      },
+      "right": {
+        "type": "constant",
+        "value": 0.29527903655829324
+      },
+      "top": {
+        "type": "adiabatic_forced_legacy",
+        "n": 0
+      },
+      "bottom": {
+        "type": "adiabatic_forced_legacy",
+        "n": 0
+      }
+    }
+  },
+  "bc_bouss": {
+    "legacy": true,
+    "Tmin": 0.29527903655829324,
+    "Tmax": 1.7047209634417069,
+    "Th": 1.7047209634417069,
+    "Tc": 0.29527903655829324,
+    "alpha": 1.5,
+    "numT_left": 1,
+    "numT_right": 1,
+    "numT_top": 0,
+    "numT_bot": 0,
+    "walls": {
+      "left": {
+        "type": "constant",
+        "value": 1.7047209634417069
+      },
+      "right": {
+        "type": "constant",
+        "value": 0.29527903655829324
+      },
+      "top": {
+        "type": "adiabatic_forced_legacy",
+        "n": 0
+      },
+      "bottom": {
+        "type": "adiabatic_forced_legacy",
+        "n": 0
+      }
+    }
+  },
+  "map_mode": "loglog",
+  "fixed_Ma": -1.0,
+  "Ra_min": 100.0,
+  "Ra_max": 1000000.0,
+  "Ma_min": 0.0003838593965397769,
+  "Ma_max": 0.001781717488656368
+}

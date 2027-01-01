@@ -12,8 +12,9 @@ import torch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-NC = Path.home() / "nc_run"
-sys.path.insert(0, str(NC / "p4"))
+CKPT = ROOT / "checkpoints" / "seed_sweep"
+PAIRS = ROOT / "data_public" / "pairs600_fixedp.npz"
+sys.path.insert(0, str(CKPT))
 from common import UNet  # noqa: E402
 
 
@@ -27,7 +28,7 @@ DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 
 def load_pairs() -> tuple[torch.Tensor, torch.Tensor, np.ndarray]:
-    archive = np.load(NC / "p2" / "pairs600_fixedp.npz", allow_pickle=True)
+    archive = np.load(PAIRS, allow_pickle=True)
     x = torch.tensor(archive["X"], dtype=torch.float32)
     y = torch.tensor(archive["Y"], dtype=torch.float32)
     eps = np.array([row["eps"] for row in json.loads(str(archive["meta"]))], dtype=np.float32)
@@ -121,21 +122,21 @@ def main() -> None:
     for seed in range(3):
         runs["plain_rescaled"].append(
             group_metrics(
-                predict(NC / "p7" / "seed_sweep" / f"pub_plain_s{seed}.pt", x, eps, "plain"),
+                predict(CKPT / f"pub_plain_s{seed}.pt", x, eps, "plain"),
                 y,
                 np.ones(len(eps), dtype=bool),
             )
         )
         runs["prior"].append(
             group_metrics(
-                predict(NC / "p7" / "seed_sweep" / f"pub_prior_s{seed}.pt", x, eps, "prior"),
+                predict(CKPT / f"pub_prior_s{seed}.pt", x, eps, "prior"),
                 y,
                 np.ones(len(eps), dtype=bool),
             )
         )
         runs["wall_flux"].append(
             group_metrics(
-                predict(NC / "p7" / "seed_sweep" / f"pub_flux_s{seed}.pt", x, eps, "prior"),
+                predict(CKPT / f"pub_flux_s{seed}.pt", x, eps, "prior"),
                 y,
                 np.ones(len(eps), dtype=bool),
             )
@@ -163,7 +164,7 @@ def main() -> None:
                 pred_kind = "plain" if kind == "plain_rescaled" else "prior"
                 rows.append(
                     group_metrics(
-                        predict(NC / "p7" / "seed_sweep" / checkpoint, x, eps, pred_kind),
+                        predict(CKPT / checkpoint, x, eps, pred_kind),
                         y,
                         mask,
                     )

@@ -10,6 +10,7 @@
 - 自动审计：`论文/revision_v15_audit.md`，93 项全部通过
 - 生成与审计：`论文/build_revision_v15_en.py`、`论文/build_revision_v15_zh.py`、`code/audit_revision_v15.py`
 - 模型权重：`checkpoints/public_flux/`，11 个 checkpoint 及 SHA-256 清单
+- seed-sweep 权重：`checkpoints/seed_sweep/`，3 seeds × plain/prior/flux
 
 ## 三句话结论
 
@@ -26,6 +27,7 @@
 | `论文/` | 英文论文正文、理论推导、图表 |
 | `研究结果/` | 中文结果汇总、实验清单、所有图（PNG） |
 | `code/` | 全部脚本：数据生成后处理、实验、画图、制表、审计 |
+| `checkpoints/` | 公开数据、seed-sweep 和壁面通量分析的模型权重及校验 |
 | `solver/` | FEniCSx 求解器、2D/3D 数据生成器、环境和最小运行检查 |
 | `research/` | 文献检索报告与原始索引、公开数据集下载脚本 `dl.py`、原始数据（大文件不入库） |
 | `调研_算法与换领域/` | 早期「换方向」调研报告（未采用路线，留档） |
@@ -44,8 +46,10 @@
 
 ```
 ~/nc_run/p2/pairs600_fixedp.npz     # 600 组主数据（4 通道，压力已按公开配方修正）
-~/nc_run/paired/dataset/            # 20 配置 × 5 个 ε 的配对集（精确 ε-blind 对照）
+~/nc_run/paired/dataset/            # 原始配对源；已打包为 data_public/pairs_paired_fixedp.npz
 data_public/eps0_anchors*.npz       # 27 组 ε→0 核验点（已入库）
+data_public/pairs_paired_fixedp.npz # 20 流动 × 5 温差的固定流动配对集
+data_public/coordinate_checks/      # 两个原始输出目录，核对壁面坐标
 ~/nc_run/water/dataset/             # Pr = 4.38 的 104 组（与空气逐位配对）
 ~/nc_run/cavity2/dataset/           # 2:1 几何 104 组
 ~/nc_run/pub/                       # 公开数据集 train / test_in_distribution / test_ood
